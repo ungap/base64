@@ -21,14 +21,14 @@ if (!(toBase64 in prototype)) {
         out += fromCharCode(...this.subarray(i, i + spread));
       out = btoa(out);
       if (omitPadding) out = out.replace(/=+$/, '');
-      if (alphabet !== base64) out = out.replace(/[+/]/g, url);
-      return out;
+      return alphabet === base64 ? out : out.replace(/[+/]/g, url);
     },
   });
 }
 
 if (!(fromBase64 in Uint8Array)) {
   const base = c => c === '-' ? '+' : '/';
+  const charCodeAt = c => c.charCodeAt(0);
   const options = { alphabet: base64, lastChunkHandling: 'loose' };
   defineProperty(Uint8Array, fromBase64, {
     configurable: true,
@@ -39,9 +39,7 @@ if (!(fromBase64 in Uint8Array)) {
     } = options) {
       if (lastChunkHandling !== 'loose') throw new Error('lastChunkHandling not supported');
       if (alphabet !== base64) string = string.replace(/[-_]/g, base);
-      let s = atob(string), i = 0, l = s.length, out = new Uint8Array(l);
-      while (i < l) out[i] = s.charCodeAt(i++);
-      return out;
+      return Uint8Array.from(atob(string), charCodeAt);
     },
   });
 }
