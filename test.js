@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const encoder = new TextEncoder();
 const { fromBase64, prototype: { toBase64 } } = Uint8Array;
 
-const text = 'Hello, world!';
+const text = 'Hello, world 🌍';
 const uint8Array = encoder.encode(text);
 const base64 = uint8Array.toBase64();
 
